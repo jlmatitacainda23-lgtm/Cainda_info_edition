@@ -89,3 +89,12 @@ dialog .botao{margin-right:8px}
 
 /* a caixa da mensagem não pode ser esticada */
 textarea{resize:none}
+
+/* botão do WhatsApp: esconde-se quando o contacto ou o rodapé estão no ecrã, pra não tapar nada */
+.wa{transition:opacity .25s,transform .25s}
+.wa.escondido{opacity:0;pointer-events:none;transform:translateY(12px)}
+@media(max-width:768px){
+  .wa{width:52px;height:52px;padding:0;justify-content:center;right:14px;bottom:14px}
+  .wa span{display:none}
+  .wa .ic{margin:0;width:24px;height:24px}
+}

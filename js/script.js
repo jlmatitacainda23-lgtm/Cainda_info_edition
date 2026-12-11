@@ -14,3 +14,13 @@ document.querySelectorAll(".curso").forEach(c => c.addEventListener("click", () 
   janela.showModal();
 }));
 document.getElementById("fechar").addEventListener("click", () => janela.close());
+
+// esconde o botão do WhatsApp quando o contacto ou o rodapé aparecem, pra não tapar nada
+const wa = document.querySelector(".wa");
+const estado = new Map();
+const vigia = new IntersectionObserver(es => {
+  es.forEach(e => estado.set(e.target, e.isIntersecting));
+  wa.classList.toggle("escondido", [...estado.values()].some(Boolean));
+});
+vigia.observe(document.getElementById("contacto"));
+vigia.observe(document.querySelector(".rodape"));
