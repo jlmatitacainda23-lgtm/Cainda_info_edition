@@ -1,0 +1,91 @@
+:root{--azul:#2E6FDB;--escuro:#1B2A4A;--cinza:#F2F4F8}
+*{margin:0;padding:0;box-sizing:border-box}
+/* scroll-padding resolve o cabeçalho fixo a tapar o topo das secções */
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Arial,sans-serif;color:var(--escuro);line-height:1.6}
+img{max-width:100%;display:block}
+
+.cabecalho{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:10px 30px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.logo img{height:56px;width:auto}
+.menu{display:flex;gap:26px}
+.menu a{text-decoration:none;color:var(--escuro);font-weight:bold}
+.menu a:hover{color:var(--azul)}
+.botao-menu{display:none;font-size:1.8rem;background:none;border:none;cursor:pointer;color:var(--escuro)}
+
+/* início: foto de fundo com camada azul-escura por cima, pro texto ler bem.
+   Se a foto ainda não existir, fica só o azul-escuro. */
+.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:110px 20px;text-align:center;color:#fff;background:linear-gradient(rgba(14,28,58,.8),rgba(14,28,58,.8)),url("../imagens/hero/hero.jpg") 70% center/cover,#1B2A4A}
+.hero h1{font-size:clamp(2.2rem,8vw,4.2rem);margin-bottom:6px}
+.slogan{font-size:clamp(1.2rem,4vw,1.8rem);font-weight:bold}
+.lema{color:#8DB8FF;font-weight:bold}
+.hero .botao{background:#fff;color:var(--escuro)}
+.hero .botao:hover{background:var(--azul);color:#fff}
+
+.botao{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;padding:12px 28px;border:none;border-radius:6px;font-weight:bold;font-size:1rem;cursor:pointer;margin-top:10px}
+.botao:hover{background:var(--escuro)}
+.botao.claro{background:#fff;color:var(--escuro);border:2px solid var(--escuro)}
+
+.seccao{padding:80px 20px;text-align:center}
+.cinza{background:var(--cinza)}
+.seccao h2{font-size:2rem;margin-bottom:8px}
+.nota{color:#555;margin-bottom:30px}
+.categoria{margin:40px 0 20px;color:var(--azul)}
+.grelha{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+.grelha.apps{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+
+.cartao,.curso,.trabalho{background:#fff;border-radius:10px;text-align:left;box-shadow:0 2px 6px rgba(0,0,0,.08);overflow:hidden}
+.cartao{padding:26px 20px;background:var(--cinza)}
+.cartao h3,.trabalho h4{color:var(--azul);margin-bottom:8px}
+.cartao p,.trabalho p{font-size:.95rem;color:#444}
+.curso{border:none;cursor:pointer;font:inherit;color:inherit}
+.curso:hover{transform:translateY(-4px)}
+.curso h3{padding:14px 16px;color:var(--azul)}
+.curso img,.trabalho>img{width:100%}
+.trabalho>img{aspect-ratio:1;object-fit:contain;background:#e8edf5}
+.par{display:flex;gap:6px;background:#e8edf5;padding:6px}
+.par img{flex:1;min-width:0;object-fit:contain}
+.trabalho figcaption{padding:14px 16px}
+.etiqueta{font-size:.7rem;background:#FFE9A8;color:#6b5200;padding:2px 8px;border-radius:10px;font-weight:normal}
+
+.sobre{display:flex;gap:30px;align-items:center;max-width:900px;margin:30px auto 0;text-align:left}
+.sobre img{width:220px;height:220px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.sobre p{margin-bottom:14px}
+
+#contacto{min-height:calc(100vh - 70px)}
+.contactos{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:36px}
+.contactos a{background:var(--cinza);color:var(--escuro);text-decoration:none;font-weight:bold;padding:10px 18px;border-radius:6px}
+.contactos a:hover{color:var(--azul)}
+form{display:flex;flex-direction:column;gap:10px;max-width:500px;margin:0 auto;text-align:left}
+label{font-weight:bold;color:var(--azul)}
+input,textarea{padding:12px;border:2px solid var(--azul);border-radius:8px;font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--escuro)}
+
+.rodape{background:var(--escuro);color:#fff;text-align:center;padding:24px 20px;font-size:.9rem}
+.wa{position:fixed;right:18px;bottom:18px;z-index:20;background:#25D366;color:#fff;text-decoration:none;font-weight:bold;padding:12px 18px;border-radius:30px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+dialog{margin:auto;padding:26px;border:none;border-radius:10px;max-width:420px;width:90%}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog p{margin:10px 0}
+dialog .botao{margin-right:8px}
+
+@media(max-width:768px){
+  .botao-menu{display:block}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;box-shadow:0 4px 6px rgba(0,0,0,.1)}
+  .menu.aberto{display:flex}
+  .menu a{padding:14px 30px;border-top:1px solid var(--cinza)}
+  .sobre{flex-direction:column;text-align:center}
+  .sobre p{text-align:left}
+}
+
+/* ícones: desenhados em SVG, herdam a cor do texto */
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:8px;flex-shrink:0}
+.contactos a,.wa{display:inline-flex;align-items:center}
+.botao-menu .ic{width:28px;height:28px;margin:0}
+
+/* no computador: texto à esquerda, a pessoa fica visível à direita */
+@media(min-width:769px){
+  .hero{align-items:flex-start;text-align:left;padding-left:8vw;background:linear-gradient(90deg,rgba(14,28,58,.93) 0%,rgba(14,28,58,.82) 45%,rgba(14,28,58,.25) 100%),url("../imagens/hero/hero.jpg") center/cover,#1B2A4A}
+  .hero p{max-width:520px}
+}
+
+/* a caixa da mensagem não pode ser esticada */
+textarea{resize:none}
